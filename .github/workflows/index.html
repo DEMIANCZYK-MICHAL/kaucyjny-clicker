@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b0a">
+    <meta name="description" content="Michał — programowanie, Linux, open source i technologia.">
+    <meta property="og:title" content="Michał | Developer">
+    <meta property="og:description" content="Exploring technology, building things and breaking stuff.">
+    <title>Michał — Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #090b0a;
+            --surface: #101411;
+            --surface2: #151b16;
+            --border: #252e26;
+            --text: #e7eee7;
+            --muted: #929e93;
+            --accent: #b6f36a;
+            --accent-dark: #25351b;
+            --mono: "DM Mono", monospace;
+            --font: "Space Grotesk", sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: #090b0a;
+        }
+
+        .container {
+            width: min(1050px, 90%);
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(9, 11, 10, .88);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            height: 72px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--mono);
+            font-weight: 500;
+            color: var(--accent);
+            font-size: 19px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 27px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            right: -100px;
+            top: 80px;
+            background: radial-gradient(circle, rgba(182,243,106,.10), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 90px 0;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 6px 12px;
+            border: 1px solid #34452b;
+            border-radius: 30px;
+            color: var(--accent);
+            background: rgba(37,53,27,.4);
+            font-family: var(--mono);
+            font-size: 12px;
+            margin-bottom: 27px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        h1 {
+            font-size: clamp(52px, 9vw, 88px);
+            line-height: 1.04;
+            letter-spacing: -5px;
+            margin-bottom: 25px;
+        }
+
+        h1 span {
+            color: var(--accent);
+        }
+
+        .hero-description {
+            max-width: 580px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 13px;
+            margin-top: 34px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            padding: 11px 20px;
+            border-radius: 7px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: .2s;
+            border: 1px solid var(--border);
+        }
+
+        .button-primary {
+            color: #10140d;
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .button-primary:hover {
+            background: #d0ff9a;
+            transform: translateY(-2px);
+        }
+
+        .button-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .terminal-line {
+            margin-top: 55px;
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .terminal-line span {
+            color: var(--accent);
+        }
+
+        /* SECTIONS */
+
+        section {
+            padding: 85px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-label {
+            font-family: var(--mono);
+            color: var(--accent);
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 34px;
+            letter-spacing: -1px;
+            margin-bottom: 28px;
+        }
+
+        .about-text {
+            max-width: 750px;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .about-text p + p {
+            margin-top: 15px;
+        }
+
+        /* INTERESTS */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            padding: 25px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: 10px;
+            transition: .25s;
+        }
+
+        .card:hover {
+            border-color: #789c4d;
+            transform: translateY(-4px);
+            background: var(--surface2);
+        }
+
+        .card-icon {
+            font-size: 27px;
+            margin-bottom: 13px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* TECH STACK */
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech {
+            padding: 8px 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: var(--mono);
+            font-size: 13px;
+            color: #c8d3c8;
+        }
+
+        .tech:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* PROJECT */
+
+        .project {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: 10px;
+        }
+
+        .project h3 {
+            margin-bottom: 8px;
+        }
+
+        .project p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .project-label {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        footer p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        footer .footer-logo {
+            color: var(--accent);
+            font-family: var(--mono);
+        }
+
+        @media (max-width: 650px) {
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            h1 {
+                letter-spacing: -3px;
+            }
+
+            .hero {
+                min-height: 540px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .project {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="#" class="logo">michal.dev</a>
+
+            <ul class="nav-links">
+                <li><a href="#about">O mnie</a></li>
+                <li><a href="#interests">Zainteresowania</a></li>
+                <li><a href="#tech">Technologie</a></li>
+                <li><a href="#projects">Projekty</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <div class="container">
+        <section class="hero" style="border: none;">
+            <div class="hero-content">
+
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Exploring the world of technology
+                </div>
+
+                <h1>
+                    Hi, I'm<br>
+                    <span>Michał.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Linux enthusiast, aspiring developer and open-source supporter.
+                    I enjoy exploring technology, learning how things work
+                    and building my own projects.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="button button-primary">
+                        Explore my work →
+                    </a>
+
+                    <a href="https://github.com/TWOJ_LOGIN"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="button button-secondary">
+                        GitHub ↗
+                    </a>
+                </div>
+
+                <div class="terminal-line">
+                    <span>➜</span> currently running: Arch Linux + Hyprland
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <section id="about">
+        <div class="container">
+
+            <div class="section-label">01 / ABOUT</div>
+            <h2 class="section-title">A little about me.</h2>
+
+            <div class="about-text">
+                <p>
+                    I'm Michał, a technology enthusiast interested in
+                    programming, operating systems and open-source software.
+                </p>
+
+                <p>
+                    I enjoy experimenting with Linux, customizing my
+                    environment and understanding what happens behind the scenes.
+                </p>
+
+                <p>
+                    I'm constantly learning new things and looking for
+                    interesting ideas to turn into real projects.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="interests">
+        <div class="container">
+
+            <div class="section-label">02 / INTERESTS</div>
+            <h2 class="section-title">What I enjoy.</h2>
+
+            <div class="grid">
+
+                <article class="card">
+                    <div class="card-icon">🐧</div>
+                    <h3>Linux & Open Source</h3>
+                    <p>
+                        Arch Linux, Hyprland, customization,
+                        terminals and the open-source ecosystem.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">💻</div>
+                    <h3>Programming</h3>
+                    <p>
+                        Learning Python and C, exploring how software
+                        works and creating my own programming language.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">♟️</div>
+                    <h3>Chess</h3>
+                    <p>
+                        Playing chess, analyzing games and
+                        learning new strategies.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">🔬</div>
+                    <h3>Technology</h3>
+                    <p>
+                        Hardware, electronics, self-hosting,
+                        computers and experimenting with new ideas.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="tech">
+        <div class="container">
+
+            <div class="section-label">03 / TECH STACK</div>
+            <h2 class="section-title">Things I work with.</h2>
+
+            <div class="tech-list">
+                <span class="tech">Arch Linux</span>
+                <span class="tech">Hyprland</span>
+                <span class="tech">Python</span>
+                <span class="tech">C</span>
+                <span class="tech">HTML</span>
+                <span class="tech">CSS</span>
+                <span class="tech">Git</span>
+                <span class="tech">GitHub</span>
+                <span class="tech">Linux</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+
+            <div class="section-label">04 / PROJECTS</div>
+            <h2 class="section-title">Things I'm building.</h2>
+
+            <article class="project">
+                <div>
+                    <h3>KOT Programming Language</h3>
+                    <p>
+                        My own programming language with Polish
+                        and English syntax, built with Python.
+                    </p>
+                </div>
+
+                <span class="project-label">IN DEVELOPMENT</span>
+            </article>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <span class="footer-logo">michal.dev</span>
+
+            <p>
+                Built with HTML & CSS · Hosted on GitHub Pages
+            </p>
+
+            <p>© 2026 Michał</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
